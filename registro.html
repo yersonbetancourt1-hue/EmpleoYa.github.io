@@ -1,0 +1,77 @@
+<!-- registro.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse - EMPLEO YA</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>EMPLEO YA ✅</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="login.html">Ingresar</a>
+      <a href="registro.html">Registrarse</a>
+      <a href="empresa.html">Empresas</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 420px; margin: 40px auto; padding: 20px;">
+    <h2>Registrarse como Postulante</h2>
+    <form id="formRegistro">
+      <label>Nombre Completo:</label>
+      <input type="text" id="nombre" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Contraseña (mín. 6 caracteres):</label>
+      <input type="password" id="password" required minlength="6">
+
+      <label>Teléfono (opcional):</label>
+      <input type="tel" id="telefono">
+
+      <label>Curriculum (PDF, DOC):</label>
+      <input type="file" id="cvFile" accept=".pdf,.doc,.docx">
+
+      <button type="submit" class="boton">Registrarse</button>
+    </form>
+
+    <p>¿Ya tienes cuenta? <a href="login.html">Ingresa aquí</a></p>
+    <div id="regMsg" style="margin-top: 12px;"></div>
+  </main>
+
+  <!-- SDKs compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    document.getElementById('formRegistro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const telefono = document.getElementById('telefono').value.trim();
+      const cvFile = document.getElementById('cvFile').files[0];
+      const msg = document.getElementById('regMsg');
+      msg.textContent = '';
+
+      try {
+        await registerUser({ nombre, email, password, telefono, cvFile });
+        msg.innerHTML = '<span style="color:green">✅ Registro exitoso. Redirigiendo...</span>';
+        setTimeout(() => window.location.href = 'panel.html', 1200);
+      } catch (err) {
+        msg.innerHTML = `<span style="color:red">❌ ${err.message}</span>`;
+        console.error('Registro error:', err);
+      }
+    });
+  </script>
+</body>
+</html>

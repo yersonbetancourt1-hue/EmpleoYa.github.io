@@ -1,0 +1,427 @@
+<!-- panel.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Panel - EMPLEO YA</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Panel específico */
+    body { background: linear-gradient(135deg, #f6f8fb 0%, #e8f0ff 100%); }
+
+    .panel-wrapper {
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .panel-header {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 28px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .btn-logout {
+      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+    }
+
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(211, 47, 47, 0.3);
+    }
+
+    .user-card {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      border: 1px solid rgba(25, 118, 210, 0.1);
+    }
+
+    .user-card h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: #1976d2;
+    }
+
+    .user-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .info-item {
+      padding: 12px;
+      background: rgba(25, 118, 210, 0.05);
+      border-radius: 10px;
+      border-left: 4px solid #1976d2;
+    }
+
+    .info-item label {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 16px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .jobs-section {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .jobs-title {
+      font-size: 24px;
+      margin-bottom: 24px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .job-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #eef2f7;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1976d2 0%, #00b894 100%);
+    }
+
+    .job-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.12);
+    }
+
+    .job-header {
+      margin-bottom: 12px;
+    }
+
+    .job-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px;
+    }
+
+    .job-company {
+      font-size: 13px;
+      color: #1976d2;
+      font-weight: 600;
+    }
+
+    .job-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 12px 0;
+      border-top: 1px solid #eef2f7;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .job-detail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .job-detail strong {
+      color: #0f172a;
+      min-width: 80px;
+    }
+
+    .job-salary {
+      font-size: 18px;
+      font-weight: 700;
+      color: #00b894;
+      margin: 12px 0;
+    }
+
+    .job-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-apply {
+      flex: 1;
+      background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+    }
+
+    .btn-apply:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(25, 118, 210, 0.3);
+    }
+
+    .btn-save {
+      background: #f0f4f8;
+      color: #1976d2;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-save:hover {
+      background: #e3f2fd;
+      border-color: #1976d2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b7280;
+    }
+
+    .empty-state h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .panel-title {
+        font-size: 22px;
+      }
+
+      .user-info {
+        grid-template-columns: 1fr;
+      }
+
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .job-footer {
+        flex-direction: column;
+      }
+
+      .btn-apply, .btn-save {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>EMPLEO YA ✅</h1>
+      <nav id="mainNav">
+        <a href="index.html">Inicio</a>
+        <button id="btnLogout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="panel-wrapper">
+    <!-- Encabezado del panel -->
+    <div class="panel-header">
+      <h2 class="panel-title">Mi Panel de Postulante</h2>
+    </div>
+
+    <!-- Tarjeta de usuario MEJORADA -->
+    <div class="user-card">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;">
+        <!-- Datos del usuario -->
+        <div>
+          <h2 style="margin: 0 0 20px; font-size: 22px; color: #1976d2;">👤 Mi Perfil</h2>
+          <div class="user-info">
+            <div class="info-item">
+              <label>Nombre</label>
+              <span id="userName">Usuario</span>
+            </div>
+            <div class="info-item">
+              <label>Email</label>
+              <span id="userEmail">--</span>
+            </div>
+            <div class="info-item">
+              <label>Miembro desde</label>
+              <span id="userDate">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GIF/Imagen del lado derecho -->
+        <div style="text-align: center;">
+          <img src="img/trabajo.gif" alt="Perfil" style="width: 100%; max-width: 280px; border-radius: 12px; box-shadow: 0 8px 20px rgba(25, 118, 210, 0.15);">
+        </div>
+      </div>
+    </div>
+
+    <!-- Ofertas disponibles -->
+    <section class="jobs-section">
+      <h3 class="jobs-title">💼 Ofertas Disponibles</h3>
+      <div class="jobs-grid" id="jobsList">
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+          <p style="color: #6b7280;">Cargando ofertas...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+
+  <script>
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Datos del usuario
+      document.getElementById('userName').textContent = user.displayName || 'Usuario';
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userDate').textContent = new Date(user.metadata.creationTime).toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      // Ofertas (simuladas)
+      const jobsList = document.getElementById('jobsList');
+      const jobs = [
+        {
+          id: 1,
+          title: 'Desarrollador Frontend',
+          company: 'Tech Company',
+          location: 'Remoto',
+          salary: '$2000 - $3000',
+          type: 'Tiempo Completo'
+        },
+        {
+          id: 2,
+          title: 'Especialista en Marketing Digital',
+          company: 'Marketing Solutions',
+          location: 'VILLAVICENCIO',
+          salary: '$1500 - $2500',
+          type: 'Tiempo Completo'
+        },
+        {
+          id: 3,
+          title: 'Diseñador UX/UI',
+          company: 'Creative Studio',
+          location: 'Remoto',
+          salary: '$1800 - $2800',
+          type: 'Contrato'
+        },
+        {
+          id: 4,
+          title: 'Especialista en Datos',
+          company: 'Data Analytics Inc',
+          location: 'BOGOTÁ',
+          salary: '$2500 - $3500',
+          type: 'Tiempo Completo'
+        }
+      ];
+
+      jobsList.innerHTML = jobs.map(job => `
+        <div class="job-card">
+          <div class="job-header">
+            <h4 class="job-title">${job.title}</h4>
+            <p class="job-company">${job.company}</p>
+          </div>
+
+          <div class="job-details">
+            <div class="job-detail">
+              <strong>📍 Ubicación:</strong>
+              <span>${job.location}</span>
+            </div>
+            <div class="job-detail">
+              <strong>⏰ Tipo:</strong>
+              <span>${job.type}</span>
+            </div>
+          </div>
+
+          <div class="job-salary">💰 ${job.salary}</div>
+
+          <div class="job-footer">
+            <button class="btn-apply" onclick="aplicarOferta(${job.id})">Aplicar Ahora</button>
+            <button class="btn-save" onclick="guardarOferta(${job.id})">❤️ Guardar</button>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    function aplicarOferta(jobId) {
+      alert(`¡Gracias! Has aplicado a la oferta #${jobId}. Pronto recibirás respuesta.`);
+    }
+
+    function guardarOferta(jobId) {
+      alert(`Oferta #${jobId} guardada en favoritos.`);
+    }
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      auth.signOut().then(() => window.location.href = 'index.html');
+    });
+  </script>
+</body>
+</html>
